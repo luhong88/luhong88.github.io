@@ -1,71 +1,1080 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lu Hong, Ph.D. — Protein Engineering &amp; Biophysics</title>
+  <meta name="description"
+    content="Lu Hong, Ph.D. — Computational protein engineer and biophysicist working at the interface of structural biology, statistical physics, and machine learning." />
 
-     <title>Lu Hong, Ph.D. | biophysics + computation</title>
+  <!-- Minimal topographic contour favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f6f3ec'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='8.5' transform='rotate(-18 16 16)' fill='none' stroke='%234a6b8a' stroke-width='1.3'/%3E%3Cellipse cx='12.5' cy='17.5' rx='5.5' ry='4' transform='rotate(-18 12.5 17.5)' fill='none' stroke='%238e5630' stroke-width='1.4'/%3E%3Cellipse cx='20.5' cy='14' rx='4' ry='2.8' transform='rotate(-18 20.5 14)' fill='none' stroke='%238e5630' stroke-width='1.3'/%3E%3C/svg%3E" />
 
-     <style type="text/css">
-        * { margin: 0; padding: 0; }
-        body { font: 16px Helvetica, Sans-Serif; line-height: 24px; }
-        .clear { clear: both; }
-        #page-wrap { width: 800px; margin: 40px auto 60px; }
-        #pic { float: right; margin: -30px 0 0 0; }
-        h1 { margin: 0 0 16px 0; padding: 0 0 16px 0; font-size: 30px; font-weight: bold; letter-spacing: -2px; border-bottom: 1px solid #999; }
-        h2 { font-size: 20px; margin: 0 0 6px 0; position: relative; }
-        h2 span { position: absolute; bottom: 0; right: 0; font-style: italic; font-family: Georgia, Serif; font-size: 16px; color: #999; font-weight: normal; }
-        p { margin: 0 0 16px 0; }
-        a { color: black; text-decoration: none; border-bottom: 1px dotted #999; }
-        a:hover { border-bottom-style: solid; color: black; }
-        ul { margin: 0 0 32px 17px; }
-        #objective { width: 500px; float: left; }
-        #objective p { font-family: Georgia, Serif; color: black; }
-        dt { font-style: italic; font-weight: bold; font-size: 18px; text-align: right; padding: 0 26px 0 0; width: 150px; float: left; height: 100px; border-right: 1px solid #999;  }
-        dd { width: 600px; float: right; }
-        dd.clear { float: none; margin: 0; height: 15px; }
-        span.info { unicode-bidi:bidi-override; direction:rtl }
-        span.info.ema:before { content:"moc" }
-        span.info.ema:after { content:"@88ulgnoh :liame" }
-        span.info.pho:before { content:"2221 522 " }
-        span.info.pho:after { content:" 1+ :enohp" }
-     </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --bg-plate: rgba(239, 234, 224, 0.78);
+      --bg-veil: rgba(246, 243, 236, 0.48);
+      --ink: #1c1b18;
+      --ink-soft: #43403a;
+      --ink-muted: #756f65;
+      --rule: #dcd5c7;
+      --rule-strong: #bfb6a4;
+      --accent: #8e5630;
+      --accent-hover: #693c1d;
+      --accent-sky: #4a6b8a;
+
+      /* Subtle watermark-level topographic contour inks */
+      --contour-minor: rgba(117, 104, 86, 0.105);
+      --contour-index: rgba(142, 86, 48, 0.185);
+
+      --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dusk"] {
+      --bg: #15181d;
+      --bg-plate: rgba(29, 33, 40, 0.80);
+      --bg-veil: rgba(21, 24, 29, 0.46);
+      --ink: #ece7dd;
+      --ink-soft: #c8c2b6;
+      --ink-muted: #9e988c;
+      --rule: #2c323c;
+      --rule-strong: #414a58;
+      --accent: #dca97c;
+      --accent-hover: #f0c49e;
+      --accent-sky: #88add3;
+
+      --contour-minor: rgba(168, 178, 192, 0.075);
+      --contour-index: rgba(220, 169, 124, 0.145);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: var(--serif);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Full-viewport ambient & interactive topographic contour background */
+    .bg-contours {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Soft radial reading veil so dense prose stays high-contrast while contours breathe around and behind it */
+    .reading-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 560px 480px at 44% 46%,
+          var(--bg-veil) 0%,
+          transparent 100%);
+    }
+
+    /* Subtle archival print paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .sheet {
+      position: relative;
+      z-index: 2;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 36px 28px 48px;
+    }
+
+    /* Editorial print masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 10px;
+      column-gap: 16px;
+      align-items: center;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+    }
+
+    /* Print monograph signature rule accent */
+    .masthead::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 56px;
+      height: 1.5px;
+      background-color: var(--accent);
+    }
+
+    .identity {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .identity h1 {
+      font-family: var(--serif);
+      font-size: 2.08rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .identity h1 .deg {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-soft);
+      font-size: 1.66rem;
+    }
+
+    .subtitle {
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+    }
+
+    .maple-leaf {
+      display: inline-block;
+      width: 1.14em;
+      height: 1.14em;
+      margin-left: 4px;
+      vertical-align: -0.19em;
+      fill: currentColor;
+      opacity: 0.88;
+    }
+
+    .nav-links {
+      grid-column: 1;
+      grid-row: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+    }
+
+    .nav-links .sep {
+      color: var(--rule-strong);
+      user-select: none;
+    }
+
+    a,
+    .email-copy-btn {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--rule-strong);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
+
+    a:hover,
+    a:focus-visible,
+    .email-copy-btn:hover,
+    .email-copy-btn:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .email-copy-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+      display: inline-grid;
+      align-items: baseline;
+      text-align: left;
+    }
+
+    .email-copy-btn>span {
+      grid-area: 1 / 1;
+      transition: opacity 0.15s ease;
+    }
+
+    .email-copy-btn .copied-msg {
+      opacity: 0;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .email-copy-btn.is-copied {
+      text-decoration-color: transparent;
+    }
+
+    .email-copy-btn.is-copied .addr-text {
+      opacity: 0;
+    }
+
+    .email-copy-btn.is-copied .copied-msg {
+      opacity: 1;
+    }
+
+    .theme-btn {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+      appearance: none;
+      background: var(--bg-plate);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      line-height: 1;
+      padding: 4px 7px;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    a:focus-visible,
+    .email-copy-btn:focus-visible,
+    .theme-btn:focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Fallback anti-scrape email if JS is disabled */
+    span.obf-rtl {
+      unicode-bidi: bidi-override;
+      direction: rtl;
+    }
+
+    /* Two-column editorial spread */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      column-gap: 38px;
+      row-gap: 16px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .lead-prose {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: 1.06rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .trajectory {
+      grid-column: 1;
+      grid-row: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding-top: 2px;
+    }
+
+    .period {
+      padding-left: 12px;
+      border-left: 1px solid var(--rule);
+      transition: border-color 0.2s ease;
+    }
+
+    .period:hover {
+      border-left-color: var(--accent-sky);
+    }
+
+    .period-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+      margin-bottom: 2px;
+    }
+
+    .period-years {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .period-place {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .period-role {
+      font-size: 0.91rem;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .period p {
+      font-size: 0.94rem;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+
+    /* Framed desert dune portrait */
+    .portrait-plate {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      background-color: var(--bg-plate);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1px solid var(--rule);
+      padding: 6px;
+      position: sticky;
+      top: 28px;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 1200 / 1593;
+      overflow: hidden;
+      background-color: #b7c8d9;
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 55% 100%;
+      filter: contrast(1.015);
+      transition: filter 0.25s ease;
+    }
+
+    [data-theme="dusk"] .portrait-frame img {
+      filter: brightness(0.91) contrast(1.03);
+    }
+
+    /* Compact Selected Work ledger — parallel category rubrics */
+    .selected-work {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .work-group {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      column-gap: 18px;
+      align-items: baseline;
+    }
+
+    .work-rubric {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+    }
+
+    .work-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .work-entry {
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+
+    .work-title {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .work-title.mono-name {
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    .work-meta {
+      color: var(--ink-muted);
+      font-size: 0.89rem;
+    }
+
+    .work-venue {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    /* Mobile & Tablet responsiveness */
+    @media (max-width: 740px) {
+      .sheet {
+        padding: 18px 20px 38px;
+      }
+
+      .identity {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .theme-btn {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+        margin-top: 4px;
+        padding: 5px 8px;
+      }
+
+      .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        gap: 6px 10px;
+      }
+
+      .identity h1 {
+        font-size: 1.74rem;
+      }
+
+      .identity h1 .deg {
+        font-size: 1.4rem;
+      }
+
+      .masthead {
+        padding-bottom: 13px;
+        row-gap: 9px;
+      }
+
+      .editorial-grid {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+        margin-top: 16px;
+      }
+
+      .lead-prose {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 1.02rem;
+        line-height: 1.58;
+      }
+
+      .portrait-plate {
+        grid-column: 1;
+        grid-row: 2;
+        position: relative;
+        top: auto;
+        max-width: 380px;
+        width: 100%;
+      }
+
+      /* 10:11 anchored to bottom preserves sky headroom, full figure, and full dune horizon */
+      .portrait-frame {
+        aspect-ratio: 10 / 11;
+      }
+
+      .portrait-frame img {
+        object-position: 52% 100%;
+      }
+
+      .trajectory {
+        grid-column: 1;
+        grid-row: 3;
+        gap: 14px;
+      }
+
+      .work-group {
+        grid-template-columns: 1fr;
+        row-gap: 6px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .nav-links .sep {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 6px 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <canvas class="bg-contours" id="bg-contours" aria-hidden="true"></canvas>
+  <div class="reading-veil" aria-hidden="true"></div>
 
-    <div id="page-wrap">
-    
-        <img src="profile_pic.jpg" alt="profile pic." id="pic" width="200"/>
-    
-        <div id="contact-info" class="vcard">
-        
-            <!-- Microformats! -->
-        
-            <h1 class="fn">Lu Hong, Ph.D. | biophysics + computation</h1>
-        
-            <p>
-                <span class="info ema">.liamg</span> <br> <span class="info pho">567</span>
-            </p>
+  <main class="sheet">
+    <header class="masthead">
+      <div class="identity">
+        <h1>Lu Hong, <span class="deg">Ph.D.</span></h1>
+        <p class="subtitle">
+          Computational Protein Engineering &amp; Biophysics &middot; Vancouver, BC<svg class="maple-leaf"
+            viewBox="0 0 32 32" aria-label="Canada" role="img">
+            <polygon
+              points="16.0,2.0 18.2,6.4 20.8,5.2 19.1,12.0 23.8,9.6 23.3,12.2 28.5,13.3 25.2,16.7 26.2,18.6 19.4,22.6 20.3,24.8 16.7,24.2 16.9,30.0 15.1,30.0 15.3,24.2 11.7,24.8 12.6,22.6 5.8,18.6 6.8,16.7 3.5,13.3 8.7,12.2 8.2,9.6 12.9,12.0 11.2,5.2 13.8,6.4" />
+          </svg>
+        </p>
+      </div>
+
+      <nav class="nav-links" aria-label="Contact and profiles">
+        <span id="email-slot">
+          <noscript><span class="obf-rtl">moc.liamg@88ulgnoh</span></noscript>
+        </span>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="https://scholar.google.com/citations?user=c36J9-oAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/luhong88" rel="noopener">GitHub</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="https://www.linkedin.com/in/lu-hong-12106b262" rel="noopener">LinkedIn</a>
+      </nav>
+
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme"
+        title="Switch light / dusk palette">&#9788;</button>
+    </header>
+
+    <section class="editorial-grid" aria-label="Biography and experience">
+      <div class="lead-prose">
+        <p>
+          I am a computational protein engineer and biophysicist working at the intersection of structural/systems
+          biology, statistical physics, and machine learning. My work focuses on turning sparse/noisy experimental data,
+          physical simulations, and generative models into molecular designs and mechanistic insights.
+        </p>
+      </div>
+
+      <figure class="portrait-plate">
+        <div class="portrait-frame">
+          <img src="profile.jpg" alt="Lu Hong standing on a desert sand dune ridge" width="1200" height="1593"
+            decoding="async" />
         </div>
-                
-        <div id="objective">
-            <p>My <b>research interest</b> is centered around understanding the kinetics of protein conformational changes, both at a structural and systems level; I study this topic with a wide range of computational techniques such as molecular dynamics, Rosetta, ML, and statistical/Monte Carlo methods, as well as experimental techniques to validate the computational predictions. The model system I focus on is the Kai system, a post-translational circadian oscillator in blue-green algae.</p>
-            
-            <p>My <b>publications</b> can be found <a href="https://scholar.google.com/citations?user=c36J9-oAAAAJ&hl=en">here</a>; the associated code is archived <a href="https://github.com/luhong88">here</a>.</p>
+      </figure>
 
-            <p>I am currently a <b>postdoc</b> with <a href="http://kortemmelab.ucsf.edu/">Tanja Kortemme</a> at University of California, San Francisco (UCSF; 2020/07–⁠). I obtained my <a href="https://www.proquest.com/docview/2426208688/9AC0804A62904915PQ/1"><b>Ph.D.</b></a> in biophysics at University of Chicago under the supervision of <a href="http://dinner-group.uchicago.edu/">Aaron Dinner</a> and <a href="https://rustlab.uchicago.edu/">Michael Rust</a> (2015/08–⁠2020/06); before that, I studied mathematics at Wabash College, IN, with a minor in chemistry and psychology (2012/08–⁠2015/05).</p>
-            
-            <p>You can find me on <a href="http://www.linkedin.com/in/lu-hong-12106b262">LinkedIn</a> or <a href="http://twitter.com/loopyhelix">Twitter</a>.</p>
-         </div>
-        
-        <div class="clear"></div>
-        
-    
-    </div>
+      <div class="trajectory">
+        <article class="period">
+          <div class="period-head">
+            <span class="period-years">2023&ndash;present</span>
+            <span class="period-place"><a href="https://www.abcellera.com/" rel="noopener">AbCellera
+                Biologics</a></span>
+            <span class="period-role">Senior Research Scientist (2026&ndash;); Research Scientist II
+              (2023&ndash;2025)</span>
+          </div>
+          <p>
+            Building and executing on protein design workflows that integrate experimental inputs and computational
+            models to optimize antibodies in the context of their <em>in vivo</em> activities.
+          </p>
+        </article>
 
+        <article class="period">
+          <div class="period-head">
+            <span class="period-years">2020&ndash;2023</span>
+            <span class="period-place">UC San Francisco</span>
+            <span class="period-role">Postdoctoral Scholar with <a href="https://kortemmelab.ucsf.edu/"
+                rel="noopener">Tanja Kortemme</a></span>
+          </div>
+          <p>
+            Developed an evolutionary multiobjective optimization framework incorporating cofolding, inverse folding,
+            and protein language models for multistate design.
+          </p>
+        </article>
+
+        <article class="period">
+          <div class="period-head">
+            <span class="period-years">2015&ndash;2020</span>
+            <span class="period-place">University of Chicago</span>
+            <span class="period-role"><a href="https://www.proquest.com/docview/2426208688/9AC0804A62904915PQ/1"
+                rel="noopener">Ph.D.</a> in Biophysical Sciences with <a href="https://dinner-group.uchicago.edu/"
+                rel="noopener">Aaron Dinner</a> &amp; <a href="https://rustlab.uchicago.edu/" rel="noopener">Michael
+                Rust</a></span>
+          </div>
+          <p>
+            Applied enhanced-sampling molecular dynamics and Bayesian ensemble kinetic modeling techniques to study the
+            biophysical and structural properties of the cyanobacterial circadian oscillator.
+          </p>
+        </article>
+
+        <article class="period">
+          <div class="period-head">
+            <span class="period-years">2012&ndash;2015</span>
+            <span class="period-place">Wabash College</span>
+            <span class="period-role">B.A. in Mathematics, summa cum laude</span>
+          </div>
+          <p>
+            Minors in chemistry and psychology.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Self-contained compact section for open-source work & selected publications -->
+    <section class="selected-work" id="selected-work" aria-label="Selected projects and publications">
+      <div class="work-group">
+        <h2 class="work-rubric">Open-source Projects</h2>
+        <div class="work-entry">
+          <a class="work-title mono-name" href="https://github.com/luhong88/cochain" rel="noopener">cochain</a>
+          &mdash; PyTorch-native library for differentiable computational topology and discrete exterior calculus on
+          simplicial meshes.
+        </div>
+      </div>
+
+      <div class="work-group">
+        <h2 class="work-rubric">Select Publications</h2>
+        <ul class="work-list">
+          <li class="work-entry">
+            <a class="work-title" href="https://doi.org/10.1371/journal.pcbi.1011953" rel="noopener">An integrative
+              approach to protein sequence design through multiobjective optimization</a>
+            <span class="work-meta">&middot; L. Hong, T. Kortemme &middot; <span class="work-venue">PLOS Comput.
+                Biol.</span> (2024)</span>
+          </li>
+
+          <li class="work-entry">
+            <a class="work-title" href="https://arxiv.org/abs/2202.05443" rel="noopener">An introduction to
+              Langer&rsquo;s theory</a>
+            <span class="work-meta">&middot; L. Hong &middot; <span class="work-venue">arXiv:2202.05443</span>
+              (2022)</span>
+          </li>
+
+          <li class="work-entry">
+            <a class="work-title" href="https://doi.org/10.15252/msb.20199355" rel="noopener">Bayesian modeling reveals
+              metabolite-dependent ultrasensitivity in the cyanobacterial circadian clock</a>
+            <span class="work-meta">&middot; L. Hong, D. O. Lavrentovich, A. Chavan, et al. &middot; <span
+                class="work-venue">Mol. Syst. Biol.</span> (2020)</span>
+          </li>
+
+          <li class="work-entry">
+            <a class="work-title" href="https://doi.org/10.1073/pnas.1812555115" rel="noopener">Molecular dynamics
+              simulations of nucleotide release from the circadian clock protein KaiC reveal atomic-resolution
+              functional insights</a>
+            <span class="work-meta">&middot; L. Hong, B. P. Vani, E. H. Thiede, M. J. Rust, A. R. Dinner &middot; <span
+                class="work-venue">PNAS</span> (2018)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      // 1. Theme toggle (defaults to warm sand-paper daylight palette; persists user choice)
+      var themeBtn = document.getElementById("theme-toggle");
+      var paletteDirty = true;
+      try {
+        var saved = localStorage.getItem("lh-theme");
+        if (saved === "dusk") root.setAttribute("data-theme", "dusk");
+      } catch (e) { }
+
+      function syncThemeIcon() {
+        var isDusk = root.getAttribute("data-theme") === "dusk";
+        themeBtn.innerHTML = isDusk ? "&#9790;" : "&#9788;";
+      }
+      syncThemeIcon();
+
+      themeBtn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dusk" ? "day" : "dusk";
+        if (next === "dusk") {
+          root.setAttribute("data-theme", "dusk");
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        try {
+          localStorage.setItem("lh-theme", next);
+        } catch (e) { }
+        syncThemeIcon();
+        paletteDirty = true;
+        renderFrame(lastTime);
+      });
+
+      // 2. Anti-scraper email assembly + direct click-to-copy (zero layout shift)
+      var emailSlot = document.getElementById("email-slot");
+      if (emailSlot) {
+        var u = ["hong", "lu88"].join("");
+        var d = ["gmail", "com"].join(".");
+        var addr = u + "@" + d;
+
+        var emailBtn = document.createElement("button");
+        emailBtn.type = "button";
+        emailBtn.className = "email-copy-btn";
+        emailBtn.title = "Click to copy email address";
+        emailBtn.setAttribute("aria-label", "Copy email address " + addr);
+
+        var addrSpan = document.createElement("span");
+        addrSpan.className = "addr-text";
+        addrSpan.textContent = addr;
+
+        var copiedSpan = document.createElement("span");
+        copiedSpan.className = "copied-msg";
+        copiedSpan.setAttribute("aria-hidden", "true");
+        copiedSpan.textContent = "email copied \u2713";
+
+        emailBtn.appendChild(addrSpan);
+        emailBtn.appendChild(copiedSpan);
+
+        var timer = null;
+        function showCopied() {
+          emailBtn.classList.add("is-copied");
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            emailBtn.classList.remove("is-copied");
+          }, 1500);
+        }
+
+        emailBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).then(showCopied);
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = addr;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {document.execCommand("copy"); showCopied();} catch (e) { }
+            document.body.removeChild(ta);
+          }
+        });
+
+        emailSlot.innerHTML = "";
+        emailSlot.appendChild(emailBtn);
+      }
+
+      // 3. Full-viewport subtle ambient & interactive 2D topographic contour field
+      var canvas = document.getElementById("bg-contours");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var vw = 0, vh = 0, dpr = 1;
+      var nx = 80, ny = 56;
+      var grid = new Float32Array((nx + 1) * (ny + 1));
+      var worldScale = 1;
+
+      var cachedPal = {
+        minor: "rgba(117, 104, 86, 0.105)",
+        index: "rgba(142, 86, 48, 0.185)"
+      };
+
+      function refreshPalette() {
+        var styles = getComputedStyle(root);
+        cachedPal.minor = styles.getPropertyValue("--contour-minor").trim() || cachedPal.minor;
+        cachedPal.index = styles.getPropertyValue("--contour-index").trim() || cachedPal.index;
+        paletteDirty = false;
+      }
+
+      // Pointer perturbation in isotropic normalized world coordinates
+      var ptr = {active: false, tx: 0, ty: 0, x: 0, y: 0, amp: 0, vel: 0};
+
+      function screenToWorldX(px) {
+        return (px - vw * 0.5) / worldScale;
+      }
+      function screenToWorldY(py) {
+        return (py - vh * 0.5) / worldScale;
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        worldScale = Math.max(vw, vh) * 0.52;
+
+        // ~15px cell spacing keeps isolines smooth across all monitor sizes with <0.5ms compute
+        nx = Math.max(44, Math.min(116, Math.round(vw / 15)));
+        ny = Math.max(44, Math.min(92, Math.round(vh / 15)));
+        grid = new Float32Array((nx + 1) * (ny + 1));
+
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+        paletteDirty = true;
+        renderFrame(lastTime);
+      }
+
+      // Contour levels spanning deep wells through sweeping outer dune slopes
+      var LEVELS = [-1.02, -0.82, -0.62, -0.42, -0.22, -0.02, 0.18, 0.38, 0.58, 0.78, 0.98];
+      var INDEX_MASK = [false, true, false, false, true, false, false, true, false, false, true];
+
+      function computeField(timeMs) {
+        // Meditative ~30-second phase drift
+        var t = timeMs * 0.00021;
+
+        // Four slowly drifting Gaussian wells/ridges forming organic desert-dune & energy-basin topography
+        var ax = 0.44 + 0.12 * Math.cos(t * 0.9);
+        var ay = -0.04 + 0.11 * Math.sin(t * 1.1);
+
+        var bx = -0.52 + 0.13 * Math.sin(t * 0.75 + 1.2);
+        var by = 0.26 + 0.10 * Math.cos(t * 0.95);
+
+        var cx = -0.28 + 0.14 * Math.cos(t * 0.65 + 2.4);
+        var cy = -0.42 + 0.10 * Math.sin(t * 0.85 + 0.7);
+
+        var rx = 0.16 + 0.11 * Math.sin(t * 0.8 + 3.1);
+        var ry = 0.34 + 0.09 * Math.cos(t * 0.7 + 1.9);
+
+        var hasPtr = Math.abs(ptr.amp) > 0.002;
+        var cellW = vw / nx;
+        var cellH = vh / ny;
+
+        for (var iy = 0; iy <= ny; iy++) {
+          var wy = screenToWorldY(iy * cellH);
+          var rowOffset = iy * (nx + 1);
+          for (var ix = 0; ix <= nx; ix++) {
+            var wx = screenToWorldX(ix * cellW);
+
+            // Gentle confining bowl + diagonal dune sweep echoing the portrait's dune angle
+            var u = 0.36 * (wx * wx + 1.08 * wy * wy) + 0.14 * (wx * 0.55 - wy * 0.85);
+            u += 0.07 * Math.sin(2.4 * wx - 1.9 * wy + t * 0.8);
+
+            // Basin A (right/portrait halo region)
+            var dAx = (wx - ax) / 0.48;
+            var dAy = (wy - ay) / 0.42;
+            u -= 1.18 * Math.exp(-(dAx * dAx + dAy * dAy));
+
+            // Basin B (lower-left margin)
+            var dBx = (wx - bx) / 0.52;
+            var dBy = (wy - by) / 0.44;
+            u -= 1.06 * Math.exp(-(dBx * dBx + dBy * dBy));
+
+            // Secondary hollow C (upper-left)
+            var dCx = (wx - cx) / 0.46;
+            var dCy = (wy - cy) / 0.38;
+            u -= 0.74 * Math.exp(-(dCx * dCx + dCy * dCy));
+
+            // Soft ridge crest R shaping saddle passes
+            var dRx = (wx - rx) / 0.44;
+            var dRy = (wy - ry) / 0.36;
+            u += 0.58 * Math.exp(-(dRx * dRx + dRy * dRy));
+
+            // Smooth interactive cursor perturbation
+            if (hasPtr) {
+              var dPx = (wx - ptr.x) / 0.34;
+              var dPy = (wy - ptr.y) / 0.34;
+              u += ptr.amp * Math.exp(-(dPx * dPx + dPy * dPy));
+            }
+
+            grid[rowOffset + ix] = u;
+          }
+        }
+      }
+
+      function traceIsoline(level) {
+        var cellW = vw / nx;
+        var cellH = vh / ny;
+        var stride = nx + 1;
+        ctx.beginPath();
+
+        for (var iy = 0; iy < ny; iy++) {
+          var py0 = iy * cellH;
+          var py1 = py0 + cellH;
+          var r0 = iy * stride;
+          var r1 = r0 + stride;
+
+          for (var ix = 0; ix < nx; ix++) {
+            var v00 = grid[r0 + ix] - level;
+            var v10 = grid[r0 + ix + 1] - level;
+            var v11 = grid[r1 + ix + 1] - level;
+            var v01 = grid[r1 + ix] - level;
+
+            var code = (v00 >= 0 ? 1 : 0) | (v10 >= 0 ? 2 : 0) | (v11 >= 0 ? 4 : 0) | (v01 >= 0 ? 8 : 0);
+            if (code === 0 || code === 15) continue;
+
+            var px0 = ix * cellW;
+            var px1 = px0 + cellW;
+            var ex0 = 0, ey0 = 0, ex1 = 0, ey1 = 0, ex2 = 0, ey2 = 0, ex3 = 0, ey3 = 0;
+
+            if ((code & 1) !== ((code >> 1) & 1)) {
+              ex0 = px0 + (v00 / (v00 - v10)) * cellW;
+              ey0 = py0;
+            }
+            if (((code >> 1) & 1) !== ((code >> 2) & 1)) {
+              ex1 = px1;
+              ey1 = py0 + (v10 / (v10 - v11)) * cellH;
+            }
+            if (((code >> 3) & 1) !== ((code >> 2) & 1)) {
+              ex2 = px0 + (v01 / (v01 - v11)) * cellW;
+              ey2 = py1;
+            }
+            if ((code & 1) !== ((code >> 3) & 1)) {
+              ex3 = px0;
+              ey3 = py0 + (v00 / (v00 - v01)) * cellH;
+            }
+
+            if (code === 1 || code === 14) {
+              ctx.moveTo(ex3, ey3); ctx.lineTo(ex0, ey0);
+            } else if (code === 2 || code === 13) {
+              ctx.moveTo(ex0, ey0); ctx.lineTo(ex1, ey1);
+            } else if (code === 4 || code === 11) {
+              ctx.moveTo(ex1, ey1); ctx.lineTo(ex2, ey2);
+            } else if (code === 8 || code === 7) {
+              ctx.moveTo(ex2, ey2); ctx.lineTo(ex3, ey3);
+            } else if (code === 3 || code === 12) {
+              ctx.moveTo(ex3, ey3); ctx.lineTo(ex1, ey1);
+            } else if (code === 6 || code === 9) {
+              ctx.moveTo(ex0, ey0); ctx.lineTo(ex2, ey2);
+            } else if (code === 5 || code === 10) {
+              var center = 0.25 * (v00 + v10 + v11 + v01);
+              if ((code === 5 && center >= 0) || (code === 10 && center < 0)) {
+                ctx.moveTo(ex3, ey3); ctx.lineTo(ex2, ey2);
+                ctx.moveTo(ex0, ey0); ctx.lineTo(ex1, ey1);
+              } else {
+                ctx.moveTo(ex3, ey3); ctx.lineTo(ex0, ey0);
+                ctx.moveTo(ex1, ey1); ctx.lineTo(ex2, ey2);
+              }
+            }
+          }
+        }
+        ctx.stroke();
+      }
+
+      var lastTime = 0;
+      var rafId = null;
+
+      function renderFrame(timeMs) {
+        if (!vw || !vh) return;
+        if (paletteDirty) refreshPalette();
+
+        computeField(timeMs);
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, vw, vh);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        for (var k = 0; k < LEVELS.length; k++) {
+          var isIdx = INDEX_MASK[k];
+          ctx.strokeStyle = isIdx ? cachedPal.index : cachedPal.minor;
+          ctx.lineWidth = isIdx ? 1.0 : 0.7;
+          traceIsoline(LEVELS[k]);
+        }
+
+        ctx.restore();
+      }
+
+      function tick(now) {
+        lastTime = now;
+
+        // Smooth pointer tracking & spring relaxation
+        var targetAmp = ptr.active ? 0.46 : 0.0;
+        if (ptr.active) {
+          ptr.x += (ptr.tx - ptr.x) * 0.09;
+          ptr.y += (ptr.ty - ptr.y) * 0.09;
+        }
+        var force = (targetAmp - ptr.amp) * 0.07;
+        ptr.vel = (ptr.vel + force) * 0.84;
+        ptr.amp += ptr.vel;
+
+        renderFrame(now);
+
+        if (!reducedMotion && !document.hidden) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function startLoop() {
+        if (!reducedMotion && !document.hidden && rafId === null) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      window.addEventListener("pointermove", function (e) {
+        var wx = screenToWorldX(e.clientX);
+        var wy = screenToWorldY(e.clientY);
+        if (!ptr.active) {
+          ptr.x = wx;
+          ptr.y = wy;
+        }
+        ptr.tx = wx;
+        ptr.ty = wy;
+        ptr.active = true;
+        if (reducedMotion) {
+          ptr.amp = 0.42;
+          ptr.x = wx;
+          ptr.y = wy;
+          renderFrame(lastTime);
+        } else {
+          startLoop();
+        }
+      });
+
+      document.addEventListener("mouseleave", function () {
+        ptr.active = false;
+        if (reducedMotion) {
+          ptr.amp = 0;
+          renderFrame(lastTime);
+        }
+      });
+
+      window.addEventListener("pointerup", function (e) {
+        if (e.pointerType === "touch") {
+          ptr.active = false;
+        }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden) {
+          startLoop();
+        }
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      startLoop();
+    })();
+  </script>
 </body>
 
 </html>
