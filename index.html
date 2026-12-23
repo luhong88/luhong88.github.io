@@ -8,14 +8,14 @@
   <meta name="description"
     content="Lu Hong, Ph.D. — Computational protein engineer and biophysicist working at the interface of structural biology, statistical physics, and machine learning." />
 
-  <!-- Minimal topographic contour favicon -->
+  <!-- Minimal LH monogram favicon -->
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f6f3ec'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='8.5' transform='rotate(-18 16 16)' fill='none' stroke='%234a6b8a' stroke-width='1.3'/%3E%3Cellipse cx='12.5' cy='17.5' rx='5.5' ry='4' transform='rotate(-18 12.5 17.5)' fill='none' stroke='%238e5630' stroke-width='1.4'/%3E%3Cellipse cx='20.5' cy='14' rx='4' ry='2.8' transform='rotate(-18 20.5 14)' fill='none' stroke='%238e5630' stroke-width='1.3'/%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1b18'/%3E%3Cpath fill='%23f6f3ec' d='M6 7h3v12h5v3H6zm10 0h3v6h4V7h3v15h-3v-6h-4v6h-3z'/%3E%3Crect x='6' y='25' width='20' height='2' rx='1' fill='%23dca97c'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet" />
 
   <style>
@@ -36,7 +36,7 @@
       --contour-minor: rgba(117, 104, 86, 0.105);
       --contour-index: rgba(142, 86, 48, 0.185);
 
-      --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     }
 
@@ -73,11 +73,10 @@
     }
 
     body {
-      font-family: var(--serif);
+      font-family: var(--sans);
       background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.62;
-      font-optical-sizing: auto;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
       position: relative;
@@ -153,19 +152,19 @@
     }
 
     .identity h1 {
-      font-family: var(--serif);
-      font-size: 2.08rem;
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.12;
+      font-family: var(--sans);
+      font-size: 1.95rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
       color: var(--ink);
     }
 
     .identity h1 .deg {
-      font-style: italic;
       font-weight: 400;
       color: var(--ink-soft);
-      font-size: 1.66rem;
+      font-size: 1.42rem;
+      letter-spacing: -0.01em;
     }
 
     .subtitle {
@@ -304,8 +303,8 @@
     .lead-prose {
       grid-column: 1;
       grid-row: 1;
-      font-size: 1.06rem;
-      line-height: 1.6;
+      font-size: 0.99rem;
+      line-height: 1.62;
       color: var(--ink);
     }
 
@@ -314,7 +313,7 @@
       grid-row: 2;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 14px;
       padding-top: 2px;
     }
 
@@ -332,33 +331,43 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 2px 8px;
+      gap: 2px 9px;
       margin-bottom: 2px;
     }
 
     .period-years {
       font-family: var(--mono);
-      font-size: 0.71rem;
+      font-size: 0.72rem;
+      font-weight: 500;
       color: var(--accent);
       letter-spacing: 0.01em;
       white-space: nowrap;
     }
 
     .period-place {
-      font-size: 0.98rem;
-      font-weight: 500;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--ink);
     }
 
+    .period-roles {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-bottom: 4px;
+    }
+
     .period-role {
-      font-size: 0.91rem;
+      font-size: 0.87rem;
       font-style: italic;
+      line-height: 1.42;
       color: var(--ink-soft);
     }
 
     .period p {
-      font-size: 0.94rem;
-      line-height: 1.52;
+      font-size: 0.9rem;
+      line-height: 1.54;
       color: var(--ink-soft);
     }
 
@@ -430,8 +439,8 @@
     }
 
     .work-entry {
-      font-size: 0.92rem;
-      line-height: 1.48;
+      font-size: 0.89rem;
+      line-height: 1.5;
       color: var(--ink-soft);
     }
 
@@ -448,7 +457,7 @@
 
     .work-meta {
       color: var(--ink-muted);
-      font-size: 0.89rem;
+      font-size: 0.85rem;
     }
 
     .work-venue {
@@ -483,11 +492,11 @@
       }
 
       .identity h1 {
-        font-size: 1.74rem;
+        font-size: 1.65rem;
       }
 
       .identity h1 .deg {
-        font-size: 1.4rem;
+        font-size: 1.22rem;
       }
 
       .masthead {
@@ -504,7 +513,7 @@
       .lead-prose {
         grid-column: 1;
         grid-row: 1;
-        font-size: 1.02rem;
+        font-size: 0.96rem;
         line-height: 1.58;
       }
 
@@ -605,8 +614,10 @@
             <span class="period-years">2023&ndash;present</span>
             <span class="period-place"><a href="https://www.abcellera.com/" rel="noopener">AbCellera
                 Biologics</a></span>
-            <span class="period-role">Senior Research Scientist (2026&ndash;); Research Scientist II
-              (2023&ndash;2025)</span>
+          </div>
+          <div class="period-roles">
+            <div class="period-role">Senior Research Scientist (2026&ndash;)</div>
+            <div class="period-role">Research Scientist II (2023&ndash;2025)</div>
           </div>
           <p>
             Building and executing on protein design workflows that integrate experimental inputs and computational
@@ -617,9 +628,11 @@
         <article class="period">
           <div class="period-head">
             <span class="period-years">2020&ndash;2023</span>
-            <span class="period-place">UC San Francisco</span>
-            <span class="period-role">Postdoctoral Scholar with <a href="https://kortemmelab.ucsf.edu/"
-                rel="noopener">Tanja Kortemme</a></span>
+            <span class="period-place">University of California, San Francisco</span>
+          </div>
+          <div class="period-roles">
+            <div class="period-role">Postdoctoral Scholar with <a href="https://kortemmelab.ucsf.edu/"
+                rel="noopener">Tanja Kortemme</a></div>
           </div>
           <p>
             Developed an evolutionary multiobjective optimization framework incorporating cofolding, inverse folding,
@@ -631,10 +644,12 @@
           <div class="period-head">
             <span class="period-years">2015&ndash;2020</span>
             <span class="period-place">University of Chicago</span>
-            <span class="period-role"><a href="https://www.proquest.com/docview/2426208688/9AC0804A62904915PQ/1"
+          </div>
+          <div class="period-roles">
+            <div class="period-role"><a href="https://www.proquest.com/docview/2426208688/9AC0804A62904915PQ/1"
                 rel="noopener">Ph.D.</a> in Biophysical Sciences with <a href="https://dinner-group.uchicago.edu/"
                 rel="noopener">Aaron Dinner</a> &amp; <a href="https://rustlab.uchicago.edu/" rel="noopener">Michael
-                Rust</a></span>
+                Rust</a></div>
           </div>
           <p>
             Applied enhanced-sampling molecular dynamics and Bayesian ensemble kinetic modeling techniques to study the
@@ -646,7 +661,9 @@
           <div class="period-head">
             <span class="period-years">2012&ndash;2015</span>
             <span class="period-place">Wabash College</span>
-            <span class="period-role">B.A. in Mathematics, summa cum laude</span>
+          </div>
+          <div class="period-roles">
+            <div class="period-role">B.A. in Mathematics, summa cum laude</div>
           </div>
           <p>
             Minors in chemistry and psychology.
